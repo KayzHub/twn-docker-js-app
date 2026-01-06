@@ -1,4 +1,4 @@
-##I did not deploy this on localhost. I used a machine on the cloud. Same concepts, just slightly different execution.
+##I did not deploy this on localhost. I used a machine on the cloud. Same concepts, just slightly different execution. If you follow my path, also install docker on host machine first.
 
 ## demo app - developing with Docker
 
