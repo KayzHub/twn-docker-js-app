@@ -37,6 +37,9 @@ Step 6: Start your nodejs application locally - go to `app` directory of project
 
     cd app
     npm install 
+    export MONGO_URL="mongodb://admin:password@localhost:27017/?authSource=admin"
+    # Optional override if your database name differs from user-account
+    export MONGO_DB="user-account"
     node server.js
     
 Step 7: Access you nodejs application UI from browser
@@ -61,6 +64,9 @@ Step 4: start node server
 
     cd app
     npm install
+    export MONGO_URL="mongodb://admin:password@localhost:27017/?authSource=admin"
+    # Optional override if your database name differs from user-account
+    export MONGO_DB="user-account"
     node server.js
     
 Step 5: access the nodejs application from browser 
