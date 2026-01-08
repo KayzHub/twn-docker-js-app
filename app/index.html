@@ -1,5 +1,17 @@
 <html lang="en">
   <script>
+    async function loadProfile() {
+        try {
+            const res = await fetch('/profile');
+            const data = await res.json();
+            document.getElementById('name').textContent = data.name || '';
+            document.getElementById('email').textContent = data.email || '';
+            document.getElementById('interests').textContent = data.interests || '';
+        } catch (err) {
+            console.error('Failed to load profile', err);
+        }
+    }
+
     function editProfile() {
         document.querySelector('.container').style.display = 'none'; 
         document.querySelector('.container-edit').style.display = 'block';
@@ -9,14 +21,30 @@
         document.getElementById('input-interests').value = document.getElementById('interests').textContent;
     }
 
-    function saveProfile() {
-        document.getElementById('name').textContent = document.getElementById('input-name').value;
-        document.getElementById('email').textContent = document.getElementById('input-email').value;
-        document.getElementById('interests').textContent = document.getElementById('input-interests').value;
+    async function saveProfile() {
+        const name = document.getElementById('input-name').value;
+        const email = document.getElementById('input-email').value;
+        const interests = document.getElementById('input-interests').value;
+
+        document.getElementById('name').textContent = name;
+        document.getElementById('email').textContent = email;
+        document.getElementById('interests').textContent = interests;
 
         document.querySelector('.container-edit').style.display = 'none'; 
         document.querySelector('.container').style.display = 'block';
+
+        try {
+            await fetch('/profile', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, interests })
+            });
+        } catch (err) {
+            console.error('Failed to save profile', err);
+        }
     }
+
+    document.addEventListener('DOMContentLoaded', loadProfile);
 </script>
 
 <style>
