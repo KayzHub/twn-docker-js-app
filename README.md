@@ -63,6 +63,8 @@ Step 3: in mongo-express UI - create a new collection "users" in the database "u
 Step 4: start node server 
 
     cd app
+    # if npm is not installed on your server
+    sudo apt install npm -y 
     npm install
     export MONGO_URL="mongodb://admin:password@localhost:27017/?authSource=admin"
     # Optional override if your database name differs from user-account
