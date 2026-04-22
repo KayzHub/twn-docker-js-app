@@ -6,7 +6,7 @@ var app = express();
 
 var mongoUrl =
   process.env.MONGO_URL ||
-  'mongodb://admin:password@localhost:27017/?authSource=admin';
+  'mongodb://admin:password@3.238.125.150:27017/?authSource=admin';
 var dbName = process.env.MONGO_DB || 'user-account';
 var collectionName = 'users';
 
